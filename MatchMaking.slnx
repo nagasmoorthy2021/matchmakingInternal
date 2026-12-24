@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/services/" />
+  <Folder Name="/services/matchmaking-api/">
+    <Project Path="services/matchmaking-api/MatchMaking.Api.csproj" />
+  </Folder>
+  <Folder Name="/services/matchmaking-api/tests/">
+    <Project Path="services/matchmaking-api/tests/MatchMaking.Api.Tests.csproj" />
+  </Folder>
+</Solution>

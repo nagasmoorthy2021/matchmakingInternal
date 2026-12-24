@@ -1,0 +1,21 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "MatchMaking API", "version": "1.0.0" },
+  "paths": {
+    "/api/health": { "get": { "responses": { "200": { "description": "Healthy" }, "503": { "description": "Unhealthy" } } } },
+    "/api/auth/register": { "post": { "responses": { "201": { "description": "Account created" }, "409": { "description": "Duplicate account" } } } },
+    "/api/auth/login": { "post": { "responses": { "200": { "description": "Authenticated" }, "401": { "description": "Invalid credentials" } } } },
+    "/api/auth/me": { "get": { "responses": { "200": { "description": "Current user" }, "401": { "description": "Unauthenticated" } } } },
+    "/api/profiles": {
+      "get": { "responses": { "200": { "description": "Approved profiles" }, "401": { "description": "Unauthenticated" } } },
+      "post": { "responses": { "201": { "description": "Profile submitted" }, "422": { "description": "Invalid profile" } } }
+    },
+    "/api/profiles/{id}": {
+      "get": { "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }], "responses": { "200": { "description": "Profile" }, "404": { "description": "Not found" } } },
+      "put": { "responses": { "200": { "description": "Updated" }, "403": { "description": "Forbidden" }, "404": { "description": "Not found" } } },
+      "delete": { "responses": { "204": { "description": "Deleted" }, "403": { "description": "Forbidden" }, "404": { "description": "Not found" } } }
+    },
+    "/api/admin/profiles": { "get": { "responses": { "200": { "description": "Pending profiles" }, "403": { "description": "Forbidden" } } } },
+    "/api/admin/profiles/{id}/review": { "patch": { "responses": { "200": { "description": "Reviewed" }, "400": { "description": "Invalid decision" }, "409": { "description": "Conflict" } } } }
+  }
+}

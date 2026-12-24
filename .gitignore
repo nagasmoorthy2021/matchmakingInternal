@@ -1,0 +1,13 @@
+.azure/.preview-temp/
+node_modules/
+dist/
+.expo/
+bin/
+obj/
+.env
+*.local
+local.settings.json
+*.user
+.certificates/
+Runcommands.txt
+Speech function desc.txt

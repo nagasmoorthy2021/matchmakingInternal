@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+      POSTGRES_DB: matchmaking
+      POSTGRES_USER: matchmaking
+      POSTGRES_PASSWORD: matchmaking
+    ports:
+      - "55470:5432"
+    volumes:
+      - matchmaking-postgres:/var/lib/postgresql/data
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    command: azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0
+    ports:
+      - "10000:10000"
+      - "10001:10001"
+      - "10002:10002"
+  api:
+    build:
+      context: ./services/matchmaking-api
+      dockerfile: Dockerfile
+    environment:
+      AZURE_FUNCTIONS_ENVIRONMENT: Development
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__AppDb: Host=postgres;Port=5432;Database=matchmaking;Username=matchmaking;Password=matchmaking
+      ConnectionStrings__Storage: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNoG...==;BlobEndpoint=http://azurite:10000/devstoreaccount1;
+      AzureOpenAI__Endpoint: ${AZURE_OPENAI_ENDPOINT:-}
+      AzureOpenAI__Deployment: ${AZURE_OPENAI_DEPLOYMENT:-}
+      AzureOpenAI__ApiKey: ${AZURE_OPENAI_API_KEY:-}
+      Speech__Endpoint: ${SPEECH_ENDPOINT:-}
+      Speech__Key: ${SPEECH_KEY:-}
+    depends_on:
+      - postgres
+      - azurite
+    ports:
+      - "7071:80"
+volumes:
+  matchmaking-postgres:

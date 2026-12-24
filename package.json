@@ -1,0 +1,8 @@
+{
+  "name": "matchmaking",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix services/matchmaking-app run build",
+    "test": "npm --prefix services/matchmaking-app run test"
+  }
+}
