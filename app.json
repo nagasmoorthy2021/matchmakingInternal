@@ -9,6 +9,10 @@
     "ios": {
       "supportsTablet": true
     },
+    "plugins": [
+      "expo-audio",
+      "expo-secure-store"
+    ],
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
